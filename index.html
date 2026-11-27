@@ -1,0 +1,259 @@
+<!-- GitHub Pages 版（部署到 ksknlnb.dpdns.org 用）。与 NobleHost 版的区别：1) 所有按钮是直达官网/推广链接，不经过 go.php，所以这次点击不会记入 NobleHost 后台；想看点击数去各商家后台看。2) 没有 track.php，访问统计看 GitHub Insights / Search Console。3) 多了 canonical + Open Graph，方便搜索引擎收录。内容、价格、优惠券与 NobleHost 版一致，2026-11-27。 -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>VPS 测评站 — 建站 / 学 Linux / 部署项目</title>
+<meta name="description" content="10 家够用的 VPS，一页比完。建站、学 Linux、部署项目，价格以官网为准。">
+<link rel="canonical" href="https://ksknlnb.dpdns.org/">
+<meta property="og:title" content="VPS 测评站 — 建站 / 学 Linux / 部署项目">
+<meta property="og:description" content="10 家够用的 VPS，一页比完。建站、学 Linux、部署项目，价格以官网为准。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ksknlnb.dpdns.org/">
+<style>
+:root{--bg:#F7F9FC;--surface:#fff;--ink:#1C2733;--ink2:#54657A;--ink3:#8494A7;--line:#DCE3EC;--navy:#12325E;--navy2:#0B2447;--green:#0A7A3E;--green-soft:#E7F4EC;--blue-soft:#EAF0F8;--amber:#9A6206;--amber-bg:#FEF6E0;--amber-line:#F0D48A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{padding:36px 0 8px}
+h1{margin:0 0 8px;font-size:clamp(26px,5vw,38px);line-height:1.2;color:var(--navy2)}
+.lead{margin:0;color:var(--ink2);font-size:16px;max-width:640px}
+.lead b{color:var(--ink)}
+h2{font-size:20px;color:var(--navy2);margin:28px 0 12px}
+h2 small{display:block;font-size:13px;font-weight:400;color:var(--ink2);margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;background:var(--blue-soft);color:var(--navy);padding:3px 10px;border-radius:999px}
+.card h3{margin:0;font-size:19px;color:var(--navy2)}
+.price{font-size:26px;font-weight:700;color:var(--green);font-family:ui-monospace,Menlo,monospace}
+.price small{font-size:12px;color:var(--ink3);font-weight:400;font-family:system-ui,sans-serif}
+.why{font-size:14px;color:var(--ink2);margin:0}
+.btn{display:inline-block;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 16px;border-radius:8px;margin-top:auto}
+.btn:hover{filter:brightness(1.05)}
+.coupons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.coupons{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.coupons{grid-template-columns:1fr}}
+.coupon{background:var(--surface);border:1px solid var(--amber-line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:7px}
+.coupon h3{margin:0;font-size:16px;color:var(--navy2)}
+.coupon .off{font-size:22px;font-weight:700;color:var(--green);font-family:ui-monospace,Menlo,monospace;line-height:1.2}
+.coupon .off small{font-size:12px;color:var(--ink3);font-weight:400;font-family:system-ui,sans-serif}
+.coupon p{margin:0;font-size:13px;color:var(--ink2)}
+.coupon .exp{font-size:12px;color:var(--amber)}
+.code-row{display:flex;align-items:center;gap:8px;margin-top:2px}
+.code{font-family:ui-monospace,Menlo,monospace;font-weight:700;background:var(--navy2);color:#fff;border-radius:6px;padding:4px 10px;font-size:13px}
+.copy{border:1px solid var(--line);background:var(--surface);color:var(--navy);font-weight:700;font-size:13px;padding:5px 12px;border-radius:8px;cursor:pointer}
+.copy:hover{background:var(--blue-soft)}
+.coupon .btn{margin-top:auto}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.toolbar input[type="search"]{flex:1;min-width:160px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--surface);color:var(--ink)}
+.toolbar select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--surface);color:var(--ink)}
+.use-btns{display:flex;gap:8px;flex-wrap:wrap}
+.use-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer}
+.use-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.empty{display:none;padding:18px;text-align:center;color:var(--ink2);font-size:14px}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th{text-align:left;font-size:12px;color:var(--navy);padding:11px 12px;background:#F2F5F9;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover{background:#F4F8FC}
+tr:last-child td{border-bottom:none}
+td .p{font-weight:700;color:var(--green);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.go{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 14px;border-radius:8px;white-space:nowrap}
+.how{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px}
+.how p{margin:6px 0;color:var(--ink2)}
+.how b{color:var(--ink)}
+.faq{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 18px;font-size:14px}
+.faq p{margin:12px 0;color:var(--ink2)}
+.faq b{color:var(--ink)}
+.note{font-size:13px;color:var(--ink2);background:var(--amber-bg);border:1px solid #F0D48A;border-radius:8px;padding:10px 14px;margin-top:24px}
+footer{margin:28px 0 36px;font-size:12.5px;color:var(--ink3);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>VPS 测评站</h1>
+<p class="lead">只做一件事：<b>建站、学 Linux、部署项目</b>，帮你挑一台够用的服务器。先看下面 3 个推荐，再看表里 10 家横向比。</p>
+</header>
+
+<h2>先看这 3 个 <small>不知道选哪个，就从这 3 个里挑</small></h2>
+<div class="cards">
+<article class="card">
+<span class="tag">性价比最高 · 建站首选</span>
+<h3>Hostinger</h3>
+<div class="price">$6.49<small> / 月起</small></div>
+<p class="why">1 核 4G / 50G，入门就给 4G 内存，建站、博客最划算。注意：促销价 $6.49，续费 $11.99。</p>
+<a class="btn" href="https://www.hostinger.com/" rel="sponsored noopener">去官网看看 →</a>
+</article>
+<article class="card">
+<span class="tag">最均衡 · 新加坡节点</span>
+<h3>Vultr</h3>
+<div class="price">$5<small> / 月起</small></div>
+<p class="why">1 核 1G / 25G，产品线最全，新加坡等全球节点都有，个人博客、小站、练手都行。</p>
+<a class="btn" href="https://www.vultr.com/?ref=9938377" rel="sponsored noopener">去官网看看 →</a>
+</article>
+<article class="card">
+<span class="tag">练手最顺手 · 按小时计费</span>
+<h3>DigitalOcean</h3>
+<div class="price">$4<small> / 月起</small></div>
+<p class="why">1 核 512M 起，按小时计费、随时销毁重开，部署项目、学 Linux 最省心。</p>
+<a class="btn" href="https://m.do.co/c/157f46021b08" rel="sponsored noopener">去官网看看 →</a>
+</article>
+</div>
+
+<h2>优惠券 · 黑五 <small>2026-11-26 查到，点卡片按钮去官网领</small></h2>
+<div class="coupons">
+<article class="coupon">
+<h3>RackNerd · 黑五</h3>
+<div class="off">$15.98<small> / 年起</small></div>
+<p>黑五活动价，年付，续费同价（以官网为准）。无需码，活动页直接下单。</p>
+<a class="btn" href="https://my.racknerd.com/aff.php?aff=22530" rel="sponsored noopener">去领 →</a>
+</article>
+<article class="coupon">
+<h3>Hostinger · 黑五</h3>
+<div class="off">$6.49<small> / 月起 · 67% off</small></div>
+<p>VPS 黑五 67% off，无需码，官网活动价。</p>
+<p class="exp">截止 2026-12-14</p>
+<a class="btn" href="https://www.hostinger.com/" rel="sponsored noopener">去领 →</a>
+</article>
+<article class="coupon">
+<h3>CloudCone · 黑五</h3>
+<div class="off">$13.89<small> / 年起</small></div>
+<p>黑五活动价，续费同价（以官网为准）。无需码，活动页直接下单。</p>
+<a class="btn" href="https://www.cloudcone.com/" rel="sponsored noopener">去领 →</a>
+</article>
+<article class="coupon">
+<h3>Cloudways · 黑五</h3>
+<div class="off">80% off<small> · 前 2 个月</small></div>
+<div class="code-row"><span class="code">BFCM802</span><button class="copy" type="button" data-copy="BFCM802">复制</button></div>
+<p>结算时填优惠码 BFCM802。</p>
+<p class="exp">截止 2026-11-30</p>
+<a class="btn" href="https://www.cloudways.com/" rel="sponsored noopener">去领 →</a>
+</article>
+<article class="coupon">
+<h3>Vultr · 新用户额度</h3>
+<div class="off">$300<small> 免费额度</small></div>
+<p>仅新用户，活动期限以官网为准。</p>
+<a class="btn" href="https://www.vultr.com/?ref=9938377" rel="sponsored noopener">去领 →</a>
+</article>
+<article class="coupon">
+<h3>DigitalOcean · 新用户额度</h3>
+<div class="off">$200<small> 免费额度 · 60 天</small></div>
+<p>仅新用户，领取后 60 天内用完。</p>
+<a class="btn" href="https://m.do.co/c/157f46021b08" rel="sponsored noopener">去领 →</a>
+</article>
+<article class="coupon">
+<h3>Linode · 新用户额度</h3>
+<div class="off">$100<small> 免费额度 · 60 天</small></div>
+<p>仅新用户，领取后 60 天内用完。</p>
+<a class="btn" href="https://www.linode.com/" rel="sponsored noopener">去领 →</a>
+</article>
+</div>
+<p class="note">优惠以官网为准，过期自动失效，价格 2026-11-26。</p>
+
+<h2>10 家一页对比 <small>每家只列入门款，同内存横向比，别拿 1G 的价去比 4G 的价</small></h2>
+<div class="toolbar">
+<input type="search" id="q" placeholder="搜商家名，比如 vultr…" aria-label="搜索商家">
+<select id="sort" aria-label="排序">
+<option value="">默认排序</option>
+<option value="price-asc">价格从低到高</option>
+<option value="price-desc">价格从高到低</option>
+<option value="ram-desc">内存从大到小</option>
+</select>
+<div class="use-btns" id="useBtns">
+<button type="button" class="use-btn active" data-use="">全部</button>
+<button type="button" class="use-btn" data-use="site">建站</button>
+<button type="button" class="use-btn" data-use="learn">学习</button>
+<button type="button" class="use-btn" data-use="deploy">部署</button>
+</div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>商家</th><th>价格 / 月</th><th>入门款配置</th><th>地区</th><th></th></tr></thead>
+<tbody id="rows">
+<tr data-name="hostinger" data-price="6.49" data-ram="4" data-use="site deploy"><td><b>Hostinger</b></td><td><span class="p">$6.49</span></td><td>1 核 4G / 50G</td><td>全球多节点</td><td><a class="go" href="https://www.hostinger.com/" rel="sponsored noopener">去看看</a></td></tr>
+<tr data-name="vultr" data-price="5" data-ram="1" data-use="site learn deploy"><td><b>Vultr</b></td><td><span class="p">$5</span></td><td>1 核 1G / 25G</td><td>新加坡等全球</td><td><a class="go" href="https://www.vultr.com/?ref=9938377" rel="sponsored noopener">去看看</a></td></tr>
+<tr data-name="digitalocean" data-price="4" data-ram="0.5" data-use="learn deploy"><td><b>DigitalOcean</b></td><td><span class="p">$4</span></td><td>1 核 512M</td><td>新加坡等全球</td><td><a class="go" href="https://m.do.co/c/157f46021b08" rel="sponsored noopener">去看看</a></td></tr>
+<tr data-name="linode" data-price="5" data-ram="1" data-use="learn deploy"><td><b>Linode</b></td><td><span class="p">$5</span></td><td>1 核 1G</td><td>新加坡等全球</td><td><a class="go" href="https://www.linode.com/" rel="sponsored noopener">去看看</a></td></tr>
+<tr data-name="hetzner" data-price="3.29" data-ram="4" data-use="site deploy"><td><b>Hetzner</b></td><td><span class="p">€3.29</span></td><td>2 核 4G</td><td>欧洲 · 新加坡</td><td><a class="go" href="https://www.hetzner.com/cloud" rel="sponsored noopener">去看看</a></td></tr>
+<tr data-name="ovhcloud" data-price="4.54" data-ram="4" data-use="site"><td><b>OVHcloud</b></td><td><span class="p">$4.54</span></td><td>2 核 4G / 40G</td><td>欧洲 / 北美 / 亚太</td><td><a class="go" href="https://www.ovhcloud.com/" rel="sponsored noopener">去看看</a></td></tr>
+<tr data-name="ionos" data-price="2" data-ram="1" data-use="learn"><td><b>IONOS</b></td><td><span class="p">$2</span></td><td>1 核 1G / 10G</td><td>欧洲 / 美国</td><td><a class="go" href="https://www.ionos.com/" rel="sponsored noopener">去看看</a></td></tr>
+<tr data-name="racknerd" data-price="2.25" data-ram="1" data-use="learn"><td><b>RackNerd</b></td><td><span class="p">$2.25</span></td><td>1 核 1G / 20G</td><td>美国 / 欧洲</td><td><a class="go" href="https://my.racknerd.com/aff.php?aff=22530" rel="sponsored noopener">去看看</a></td></tr>
+<tr data-name="cloudcone" data-price="2.33" data-ram="1" data-use="learn"><td><b>CloudCone</b></td><td><span class="p">$2.33</span></td><td>2 核 1G / 30G</td><td>美国</td><td><a class="go" href="https://www.cloudcone.com/" rel="sponsored noopener">去看看</a></td></tr>
+<tr data-name="evoxt" data-price="5.99" data-ram="2" data-use="site deploy"><td><b>Evoxt</b></td><td><span class="p">$5.99</span></td><td>1 核 2G / 20G</td><td>全球多节点</td><td><a class="go" href="https://console.evoxt.com/aff.php?aff=5700" rel="sponsored noopener">去看看</a></td></tr>
+</tbody>
+</table><div class="empty" id="empty">没有符合条件的商家，换个关键词或点“全部”试试。</div></div>
+
+<h2>怎么选，一句话</h2>
+<div class="how">
+<p><b>新手建站选 Hostinger：</b>$6.49 就有 4G，下单前看清续费价。</p>
+<p><b>练手选 DigitalOcean $4：</b>按小时计费，随时销毁重开。</p>
+<p><b>要新加坡节点选 Vultr：</b>$5 起，全球节点最全。</p>
+</div>
+
+<h2>常见问题</h2>
+<div class="faq">
+<p><b>续费会涨吗？</b>会。很多低价是新用户促销价，续费会涨，下单前先看续费价。</p>
+<p><b>新手选哪个？</b>Hostinger 或 DigitalOcean $4，面板简单，出问题也好找教程。</p>
+<p><b>能退款吗？</b>各家政策不同，下单前看官网退款条款。</p>
+</div>
+
+<p class="note">推广说明：本站的“去看看”链接是推广链接，你通过链接下单，我可能获得佣金，你的价格不变。</p>
+
+<footer>
+价格为 2026-11-26 官网价，以官网结算页为准；入门价多为促销价，续费会涨，下单前看清续费价。延迟、下载速度未实测，本站不编数字、不打分。<br>
+本站只讲建站、学习 Linux、部署项目。
+</footer>
+</div>
+<script>
+/* GitHub Pages 版：无 track.php，访问统计看 GitHub Insights / Search Console */
+(function(){
+var q=document.getElementById('q'),sort=document.getElementById('sort'),
+tbody=document.getElementById('rows'),empty=document.getElementById('empty'),
+btns=document.getElementById('useBtns'),use='';
+var rows=Array.prototype.slice.call(tbody.rows);
+var orig=rows.slice();
+function apply(){
+var kw=q.value.trim().toLowerCase(),shown=0;
+rows.forEach(function(r){
+var okName=!kw||r.getAttribute('data-name').indexOf(kw)!==-1;
+var okUse=!use||(' '+r.getAttribute('data-use')+' ').indexOf(' '+use+' ')!==-1;
+r.style.display=(okName&&okUse)?'':'none';
+if(okName&&okUse)shown++;
+});
+var vis=rows.filter(function(r){return r.style.display!=='none';});
+var key=sort.value;
+if(key){
+var attr=key==='ram-desc'?'data-ram':'data-price';
+vis.sort(function(a,b){
+var da=parseFloat(a.getAttribute(attr)),db=parseFloat(b.getAttribute(attr));
+return key==='price-asc'?da-db:db-da;
+});
+vis.forEach(function(r){tbody.appendChild(r);});
+}else{
+orig.forEach(function(r){tbody.appendChild(r);});
+}
+empty.style.display=shown?'none':'block';
+}
+q.addEventListener('input',apply);
+sort.addEventListener('change',apply);
+btns.addEventListener('click',function(e){
+var b=e.target.closest('.use-btn');if(!b)return;
+use=b.getAttribute('data-use');
+Array.prototype.forEach.call(btns.children,function(x){x.classList.toggle('active',x===b);});
+apply();
+});
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+btn.addEventListener('click',function(){
+var code=btn.getAttribute('data-copy');
+function done(ok){btn.textContent=ok?'已复制':'复制失败';setTimeout(function(){btn.textContent='复制';},1500);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(function(){done(true);},function(){done(false);});}
+else{var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true);}catch(err){done(false);}document.body.removeChild(ta);}
+});
+});
+})();
+</script>
+</body>
+</html>
